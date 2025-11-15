@@ -1,65 +1,76 @@
+"use client";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="bg-gray-900 min-h-screen text-white">
+      {/* Hero Section */}
+      <section className="flex flex-col md:flex-row items-center justify-between max-w-7xl mx-auto px-6 pt-28 pb-16">
+        <div className="md:w-1/2 space-y-6">
+          <h2 className="text-4xl md:text-5xl font-bold leading-tight">
+            Your <span className="text-blue-500">Security</span> Our Priority
+          </h2>
+          <p className="text-lg text-gray-300">
+            We provide professional CCTV installation services for homes,
+            offices, and businesses — ensuring complete protection and peace of mind.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#"
+            className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg text-lg font-medium hover:bg-blue-700 transition"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+            Book Installation
           </a>
         </div>
-      </main>
-    </div>
+        <div className="md:w-1/3 mt-10 md:mt-0">
+          <img
+            src="https://bokysee.com/wp-content/uploads/2024/03/3.25-news-1500.1000-1-1024x68"
+            alt="CCTV Installation"
+            className="rounded-2xl shadow-2xl w-full"
+          />
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-20">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                title: "Home CCTV Installation",
+                desc: "Protect your home with HD cameras and mobile surveillance access.",
+                img: "https://media.istockphoto.com/id/1395165407/photo/technician-fixing-angle-or-view-of-cctv-camera-by-while-customer-checking-in-digital-tablet.jpg?s=612x612&w=0&k=20&c=QhvG8JwYVsMNH43D1_HrjUN2cL1yuMLtw0icBR2KzNU=",
+              },
+              {
+                title: "Office Security Setup",
+                desc: "Keep your workspace secure with advanced access control systems.",
+                img: "https://www.shutterstock.com/shutterstock/videos/3510927063/thumb/1.jpg?ip=x480",
+              },
+              {
+                title: "Maintenance & Support",
+                desc: "Regular maintenance and upgrades for uninterrupted protection.",
+                img: "https://cctvmaintenance.com.sg/wp-content/uploads/2025/02/home-security-camera-maintenance-1024x585.jpg",
+              },
+            ].map((service, i) => (
+              <div
+                key={i}
+                className="bg-gray-800 rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition transform hover:-translate-y-1"
+              >
+                <img
+                  src={service.img}
+                  alt={service.title}
+                  className="h-56 w-full object-cover opacity-90 hover:opacity-100 transition"
+                />
+                <div className="p-6">
+                  <h4 className="text-xl font-semibold mb-2 text-white">
+                    {service.title}
+                  </h4>
+                  <p className="text-gray-400">{service.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
